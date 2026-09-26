@@ -19,6 +19,8 @@ ncl/hid-report.ncl
 ncl/hid-usage-consumer.ncl
 ncl/hid-usage-keyboard.ncl
 ncl/import-keymap-json.ncl
+ncl/import-qmk-keymap.ncl
+ncl/qmk-keycode-to-key-field.ncl
 ncl/inputs-to-json.ncl
 ncl/inputs.ncl
 ncl/key-docs.ncl

@@ -113,6 +113,9 @@ Configuring keymaps is done using [Nickel](https://nickel-lang.org/).
  QMK's keymaps are written either in C, or with its data-driven configuration using JSON.
  ZMK's keymaps are written with [devicetree](https://www.devicetree.org/).
 
+The [QMK Configurator importer](ncl/qmk-import.md) can translate JSON keymaps
+ into Nickel layers and reports unsupported features.
+
 Smart Keymap draws a lot of inspiration from [semickolon's fak](https://github.com/semickolon/fak)
  and [kirei](https://github.com/semickolon/kirei) projects, which also use Nickel.
  Similar to these projects, Smart Keymap supports low-cost MCUs from WCH (CH32X, CH58x).
