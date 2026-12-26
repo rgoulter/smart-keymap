@@ -53,25 +53,25 @@ def LAYER_PALETTE = [
   {"side": "#a3bde6", "top": "#d2e3f8"},  // L1 blue
   {"side": "#d69b9b", "top": "#f2d7d7"},  // L2 red
   {"side": "#bda6e0", "top": "#e4d4f7"},  // L3 purple
-  {"side": "#cbb5d8", "top": "#eadcf3"},  // L4 purple
-  {"side": "#d8b4b4", "top": "#f3dcdc"},  // L5 rose
+  {"side": "#d8c296", "top": "#f2e4c6"},  // L4 amber
+  {"side": "#c4d0b4", "top": "#e8f0dc"},  // L5 sage
   {"side": "#b4d0d0", "top": "#dcf0f0"},  // L6 teal
   {"side": "#d0c4b4", "top": "#f0e8dc"},  // L7 taupe
-  {"side": "#c4d0b4", "top": "#e8f0dc"},  // L8 sage
+  {"side": "#d8b4b4", "top": "#f3dcdc"},  // L8 rose
   {"side": "#d0b4c4", "top": "#f0dce8"}   // L9 mauve
 ]
 
-// Darkened equivalents of LAYER_PALETTE (plus sage/mauve for L8–L9)
+// Darkened equivalents of LAYER_PALETTE
 def LAYER_PALETTE_DARK = [
   {"side": "#3a3a3a", "top": "#4a4a4a"},  // L0
   {"side": "#27496e", "top": "#3f74ad"},  // L1 blue
   {"side": "#662b2b", "top": "#8a4040"},  // L2 red
   {"side": "#472a63", "top": "#654382"},  // L3 purple
-  {"side": "#4a3060", "top": "#684878"},  // L4 purple
-  {"side": "#5a3030", "top": "#784848"},  // L5 rose
+  {"side": "#6b5324", "top": "#8f7035"},  // L4 amber
+  {"side": "#3a4a30", "top": "#546848"},  // L5 sage
   {"side": "#2a4a48", "top": "#3d6864"},  // L6 teal
   {"side": "#4a4030", "top": "#685848"},  // L7 taupe
-  {"side": "#3a4a30", "top": "#546848"},  // L8 sage
+  {"side": "#5a3030", "top": "#784848"},  // L8 rose
   {"side": "#4a3040", "top": "#684858"}   // L9 mauve
 ]
 
@@ -115,9 +115,9 @@ def theme_dark = {
   "legend": "#f2f2f2",
   "hold": "#ff6b6b",
   // Per-slot corner text: light siblings of the dark L1/L2/L3 washes
-  "overlay_tl": "#8fb9ef",
-  "overlay_tr": "#f0756b",
-  "overlay_bl": "#b78df0",
+  "overlay_tl": "#9ec8ff",
+  "overlay_tr": "#ffa39b",
+  "overlay_bl": "#d2b3ff",
   "title": "#eeeeee",
   "unused_op": 0.28,
   "muted_op": 0.50,
