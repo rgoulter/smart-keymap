@@ -86,6 +86,8 @@ Unsupported top-level JSON fields also produce warnings.
 - [Layer switches](../tests/ncl/keymap-qmk-import-layers/keymap.ncl).
 - [Home-row mod-taps and thumb layer-taps](../tests/ncl/keymap-qmk-import-tap-hold/keymap.ncl).
 - [Unsupported keycodes](../tests/ncl/keymap-qmk-import-unsupported/check-qmk-import.ncl).
+- [BM16S](../tests/ncl/keymap-qmk-import-bm16s/keymap.ncl): keypad, media,
+   Space Cadet and history keys.
 
 ## References
 

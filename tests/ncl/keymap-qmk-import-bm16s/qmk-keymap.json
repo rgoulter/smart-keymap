@@ -1,0 +1,47 @@
+{
+  "documentation": "\"This file is a QMK Configurator export. You can import this at <https://config.qmk.fm>. It can also be used directly with QMK's source code.\n\nTo setup your QMK environment check out the tutorial: <https://docs.qmk.fm/#/newbs>\n\nYou can convert this file to a keymap.c using this command: `qmk json2c {keymap}`\n\nYou can compile this keymap using this command: `qmk compile {keymap}`\"\n",
+  "notes": "",
+  "version": 1,
+  "keyboard": "kprepublic/bm16s",
+  "keymap": "kprepublic_bm16s_layout_ortho_4x4_2026-12-27",
+  "layout": "LAYOUT_ortho_4x4",
+  "layers": [
+    [
+      "KC_P7",
+      "KC_P8",
+      "KC_P9",
+      "MO(1)",
+      "KC_MPLY",
+      "KC_P5",
+      "KC_P6",
+      "SC_RSPC",
+      "LCTL(KC_C)",
+      "LALT_T(KC_X)",
+      "LT(0,KC_Y)",
+      "SC_SENT",
+      "KC_P0",
+      "QK_REP",
+      "CW_TOGG",
+      "QK_AREP"
+    ],
+    [
+      "QK_BOOT",
+      "BL_STEP",
+      "KC_TRNS",
+      "KC_VOLU",
+      "BL_TOGG",
+      "BL_DOWN",
+      "BL_UP",
+      "KC_VOLD",
+      "UG_TOGG",
+      "UG_NEXT",
+      "UG_HUEU",
+      "KC_MUTE",
+      "UG_SATU",
+      "UG_SATD",
+      "UG_HUED",
+      "KC_TRNS"
+    ]
+  ],
+  "author": ""
+}
