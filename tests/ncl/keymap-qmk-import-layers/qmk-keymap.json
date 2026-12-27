@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "notes": "Layer navigation inspired by KKGA/Seniply-style layouts.",
+  "keyboard": "synthetic/example",
+  "keymap": "layers",
+  "layout": "LAYOUT",
+  "layers": [
+    [
+      "KC_A",
+      "TO(1)",
+      "MO(1)",
+      "KC_ENT"
+    ],
+    [
+      "KC_ESC",
+      "KC_TRNS",
+      "DF(1)",
+      "QK_BOOT"
+    ]
+  ]
+}

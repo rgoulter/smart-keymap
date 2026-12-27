@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "notes": "Unsupported tap dance and macro examples inspired by feature combinations listed for dizave42.",
+  "keyboard": "synthetic/example",
+  "keymap": "unsupported",
+  "layout": "LAYOUT",
+  "layers": [
+    [
+      "TD(0)",
+      "DM_REC1",
+      "LT(1,KC_EXLM)",
+      "MT(MOD_LCTL|MOD_LSFT,KC_A)",
+      "UNRECOGNISED",
+      "KC_A"
+    ],
+    [
+      "KC_TRNS",
+      "KC_TRNS",
+      "KC_TRNS",
+      "KC_TRNS",
+      "KC_TRNS",
+      "KC_TRNS"
+    ]
+  ],
+  "combos": []
+}

@@ -81,6 +81,12 @@ let result = import "qmk-import.ncl" in
 Unsupported keycodes become no-op keys and produce warnings.
 Unsupported top-level JSON fields also produce warnings.
 
+## Examples
+
+- [Layer switches](../tests/ncl/keymap-qmk-import-layers/keymap.ncl).
+- [Home-row mod-taps and thumb layer-taps](../tests/ncl/keymap-qmk-import-tap-hold/keymap.ncl).
+- [Unsupported keycodes](../tests/ncl/keymap-qmk-import-unsupported/check-qmk-import.ncl).
+
 ## References
 
 - [QMK Configurator keymap JSON](https://docs.qmk.fm/configurator_default_keymaps)
