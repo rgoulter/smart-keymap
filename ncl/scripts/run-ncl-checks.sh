@@ -29,3 +29,14 @@ nickel_eval_checks \
 nickel_eval_checks sequence.ncl
 
 nickel_eval_checks import-qmk-keymap.ncl
+
+# QMK Configurator imports: each fixture has its own input and expected warnings.
+for fixture_dir in "${REPOSITORY_DIR}"/tests/ncl/keymap-qmk-import-*/; do
+  nickel \
+    eval \
+    --import-path="${REPOSITORY_DIR}/ncl" \
+    --import-path="${fixture_dir}" \
+    --field="evaluated_checks" \
+    checks.ncl \
+    check-qmk-import.ncl
+done

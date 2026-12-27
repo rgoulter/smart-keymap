@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "notes": "Home-row mod-tap and thumb layer-tap inspired by Miryoku.",
+  "keyboard": "synthetic/example",
+  "keymap": "tap-hold",
+  "layout": "LAYOUT",
+  "layers": [
+    [
+      "LCTL_T(KC_A)",
+      "MT(MOD_RSFT, KC_S)",
+      "LT(1, KC_SPC)",
+      "KC_BSPC"
+    ],
+    [
+      "KC_LEFT",
+      "KC_RIGHT",
+      "KC_TRNS",
+      "MO(2)"
+    ],
+    [
+      "KC_1",
+      "KC_2",
+      "KC_TRNS",
+      "KC_NO"
+    ]
+  ]
+}
