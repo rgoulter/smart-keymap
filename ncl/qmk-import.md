@@ -88,6 +88,10 @@ Unsupported top-level JSON fields also produce warnings.
 - [Unsupported keycodes](../tests/ncl/keymap-qmk-import-unsupported/check-qmk-import.ncl).
 - [BM16S](../tests/ncl/keymap-qmk-import-bm16s/keymap.ncl): keypad, media,
    Space Cadet and history keys.
+- [BM40HSRGB rev2](../tests/ncl/keymap-qmk-import-bm40/keymap.ncl): a 47-key,
+   four-layer layout with symbols and media keys.
+  Its tri-layer controls need manual configuration before the upper layers
+   can be reached.
 
 ## References
 
