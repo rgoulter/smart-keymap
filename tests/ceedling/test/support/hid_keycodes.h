@@ -5,6 +5,8 @@
 #define KC_B 0x05
 #define KC_C 0x06
 #define KC_D 0x07
+#define KC_E 0x08
+#define KC_H 0x0B
 #define KC_N1 0x1E
 #define KC_RETURN 0x28
 #define KC_ESCAPE 0x29
