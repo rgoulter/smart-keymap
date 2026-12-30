@@ -162,6 +162,53 @@ void test_keyboard_double_keypress(void) {
   TEST_ASSERT_EQUAL_UINT8_ARRAY(expected_report, actual_report->keyboard, 8);
 }
 
+void test_normal_keys_do_not_fill_chord_context(void) {
+  KeymapHidReport report = {};
+  const uint16_t keys[] = {KM_KEY_A, KM_KEY_B, KM_KEY_C, KM_KEY_D, KM_KEY_E};
+  const uint8_t held[8] = {0, 0, KC_A, KC_B, KC_C, KC_D, KC_E, 0};
+  const uint8_t released[8] = {0};
+
+  // assemble: a keymap with a two-key chord and five ordinary keys.
+  keymap_init();
+
+  // act: hold more ordinary keys than the old chord context could track.
+  for (unsigned i = 0; i < sizeof(keys) / sizeof(keys[0]); ++i) {
+    keymap_register_input_event((struct KeymapInputEvent){
+        .event_type = KeymapEventPress, .value = keys[i]});
+    keymap_tick(&report);
+  }
+
+  // assert: all five keys remain in the report, then release cleanly.
+  TEST_ASSERT_EQUAL_UINT8_ARRAY(held, report.keyboard, 8);
+  for (unsigned i = 0; i < sizeof(keys) / sizeof(keys[0]); ++i) {
+    keymap_register_input_event((struct KeymapInputEvent){
+        .event_type = KeymapEventRelease, .value = keys[i]});
+    keymap_tick(&report);
+  }
+  TEST_ASSERT_EQUAL_UINT8_ARRAY(released, report.keyboard, 8);
+
+  // act: activate the actual chord after normal typing.
+  keymap_register_input_event((struct KeymapInputEvent){
+      .event_type = KeymapEventPress, .value = KM_CHORD_F});
+  keymap_tick(&report);
+  keymap_register_input_event((struct KeymapInputEvent){
+      .event_type = KeymapEventPress, .value = KM_CHORD_G});
+  for (unsigned i = 0; i < 10; ++i) {
+    keymap_tick(&report);
+  }
+
+  // assert: the chord resolves to H and releasing both inputs clears it.
+  const uint8_t chord_report[8] = {0, 0, KC_H, 0, 0, 0, 0, 0};
+  TEST_ASSERT_EQUAL_UINT8_ARRAY(chord_report, report.keyboard, 8);
+  keymap_register_input_event((struct KeymapInputEvent){
+      .event_type = KeymapEventRelease, .value = KM_CHORD_F});
+  keymap_tick(&report);
+  keymap_register_input_event((struct KeymapInputEvent){
+      .event_type = KeymapEventRelease, .value = KM_CHORD_G});
+  keymap_tick(&report);
+  TEST_ASSERT_EQUAL_UINT8_ARRAY(released, report.keyboard, 8);
+}
+
 #else
 #error "requires SUITE_KEYBOARD"
 #endif
