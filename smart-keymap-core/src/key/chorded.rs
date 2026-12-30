@@ -134,30 +134,6 @@ pub struct ChordState<const MAX_CHORD_SIZE: usize> {
     pub is_satisfied: bool,
 }
 
-struct PressedIndicesDebugHelper<'a, const MAX_PRESSED_INDICES: usize> {
-    pressed_indices: &'a [Option<u16>; MAX_PRESSED_INDICES],
-}
-
-impl<const MAX_PRESSED_INDICES: usize> core::fmt::Debug
-    for PressedIndicesDebugHelper<'_, MAX_PRESSED_INDICES>
-{
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        // Reverse-find the last non-empty pressed index to avoid printing large arrays.
-        let last_non_empty_pi_pos = self
-            .pressed_indices
-            .iter()
-            .rposition(|pi| pi.is_some())
-            .map_or(0, |pos| pos + 1);
-        if last_non_empty_pi_pos < MAX_PRESSED_INDICES {
-            f.debug_list()
-                .entries(&self.pressed_indices[..last_non_empty_pi_pos])
-                .finish_non_exhaustive()
-        } else {
-            f.debug_list().entries(&self.pressed_indices[..]).finish()
-        }
-    }
-}
-
 struct PressedChordsDebugHelper<'a, const MAX_CHORDS: usize> {
     pressed_chords: &'a [bool; MAX_CHORDS],
 }
@@ -188,7 +164,6 @@ pub struct Context<
     const MAX_PRESSED_INDICES: usize,
 > {
     config: Config<MAX_CHORDS, MAX_CHORD_SIZE>,
-    pressed_indices: [Option<u16>; MAX_PRESSED_INDICES],
     pressed_chords: [bool; MAX_CHORDS],
     idle_time_ms: u32,
     ignore_idle_time: bool,
@@ -203,12 +178,6 @@ impl<const MAX_CHORDS: usize, const MAX_CHORD_SIZE: usize, const MAX_PRESSED_IND
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         f.debug_struct("Context")
             .field("config", &self.config)
-            .field(
-                "pressed_indices",
-                &PressedIndicesDebugHelper {
-                    pressed_indices: &self.pressed_indices,
-                },
-            )
             .field(
                 "pressed_chords",
                 &PressedChordsDebugHelper {
@@ -228,10 +197,8 @@ impl<const MAX_CHORDS: usize, const MAX_CHORD_SIZE: usize, const MAX_PRESSED_IND
 {
     /// Constructs a context from the given config
     pub const fn from_config(config: Config<MAX_CHORDS, MAX_CHORD_SIZE>) -> Self {
-        let pressed_indices = [None; MAX_PRESSED_INDICES];
         Context {
             config,
-            pressed_indices,
             pressed_chords: [false; MAX_CHORDS],
             idle_time_ms: 0,
             ignore_idle_time: false,
@@ -351,59 +318,10 @@ impl<const MAX_CHORDS: usize, const MAX_CHORD_SIZE: usize, const MAX_PRESSED_IND
         }
     }
 
-    fn insert_pressed_index(&mut self, pos: usize, index: u16) {
-        if self.pressed_indices.is_empty() {
-            return;
-        }
-
-        let mut i = self.pressed_indices.len() - 1;
-        while i > pos {
-            self.pressed_indices[i] = self.pressed_indices[i - 1];
-            i -= 1;
-        }
-
-        self.pressed_indices[pos] = Some(index);
-    }
-
-    fn remove_pressed_index(&mut self, pos: usize) {
-        if self.pressed_indices.is_empty() {
-            return;
-        }
-
-        let mut i = pos;
-        while i < self.pressed_indices.len() - 1 {
-            self.pressed_indices[i] = self.pressed_indices[i + 1];
-            i += 1;
-        }
-
-        self.pressed_indices[self.pressed_indices.len() - 1] = None;
-    }
-
-    fn press_index(&mut self, index: u16) {
-        match self
-            .pressed_indices
-            .binary_search_by_key(&index, |&k| k.unwrap_or(u16::MAX))
-        {
-            Ok(_) => {}
-            Err(pos) => self.insert_pressed_index(pos, index),
-        }
-    }
-
-    fn release_index(&mut self, index: u16) {
-        if let Ok(pos) = self
-            .pressed_indices
-            .binary_search_by_key(&index, |&k| k.unwrap_or(u16::MAX))
-        {
-            self.remove_pressed_index(pos)
-        }
-    }
-
     /// Updates the context for the given key event.
     fn handle_event(&mut self, event: key::Event<Event>) {
         match event {
             key::Event::Input(input::Event::Press { keymap_index }) => {
-                self.press_index(keymap_index);
-
                 // Consider whether the key press supports
                 //  ignoring required idle time for a chorded key,
                 //  or supports quickly re-tapping a chorded key.
@@ -426,8 +344,6 @@ impl<const MAX_CHORDS: usize, const MAX_CHORD_SIZE: usize, const MAX_PRESSED_IND
                 }
             }
             key::Event::Input(input::Event::Release { keymap_index }) => {
-                self.release_index(keymap_index);
-
                 // Ensure every chord which includes this keymap index
                 //  is not marked as 'pressed'.
                 self.config
