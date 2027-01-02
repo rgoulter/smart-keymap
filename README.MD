@@ -7,7 +7,7 @@ A 'smart keyboard' is a keyboard with additional bells and whistles, such as
  effects, etc. -- e.g. [QMK](https://docs.qmk.fm/), [ZMK](https://zmk.dev/docs/)
  are popular smart keyboard firmware frameworks.
  
-This project provides a library which handles the keymap behaviour part of this.
+This project provides a [sans-io](https://sans-io.readthedocs.io/) library which handles the keymap behaviour part of this.
 
 - Nickel allows for concise expression of keymaps, as [semicolon's
   fak](https://github.com/semickolon/fak) showed. (e.g. [simple example
